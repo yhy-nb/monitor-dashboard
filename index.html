@@ -365,16 +365,17 @@ const workOrders = [
 
 // ========== 图表初始化 ==========
 function getTrendData(range) {
-  const sliceMonths = months.slice(-range);
+  const actualRange = Math.min(range, months.length);
+  const sliceMonths = months.slice(-actualRange);
   const avgScores = sliceMonths.map((_, mi) => {
-    const idx = months.length - range + mi;
+    const idx = months.length - actualRange + mi;
     let sum = 0;
     companies.forEach(c => sum += c.trend[idx]);
     return +(sum / companies.length).toFixed(1);
   });
   // 异常企业平均分
   const warnAvg = sliceMonths.map((_, mi) => {
-    const idx = months.length - range + mi;
+    const idx = months.length - actualRange + mi;
     if (warnCompanies.length === 0) return null;
     let sum = 0;
     warnCompanies.forEach(c => sum += c.trend[idx]);
